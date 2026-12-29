@@ -32,7 +32,7 @@ export type HeroConfig = {
   /** Optional transparent poster (.webp or .png) to pair with videoTransparent. */
   posterTransparent?: string;
   primaryCta: Link;
-  secondaryCta?: Link;
+  secondaryCtas: Link[];
   /** Two or three tiny facts shown at bottom-right of the hero. */
   quickFacts: { value: string; label: string }[];
 };
@@ -40,6 +40,8 @@ export type HeroConfig = {
 export type BadgeConfig = {
   /** Text at the top of the badge, e.g. your brand or "Cloud Ops" */
   org: string;
+  /** Short word printed on the lanyard. */
+  strap: string;
   photo: string;
   role: string;
   idNumber: string;
@@ -52,7 +54,8 @@ export type AboutConfig = {
   paragraphs: string[];
   buttons: Link[];
   facts: { label: string; value: string }[];
-  badge: BadgeConfig;
+  /** One ID card per company, shown side by side. */
+  badges: BadgeConfig[];
 };
 
 export type Element = {
@@ -101,9 +104,7 @@ export type Cert = { name: string; issuer: string; year: string; href?: string }
 
 export type Project = {
   title: string;
-  tagline: string;
   description: string;
-  stack: string[];
   status: string;
   link?: Link;
 };

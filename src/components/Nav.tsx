@@ -66,7 +66,7 @@ export function Nav() {
         </span>
       </a>
 
-      <nav className="absolute left-1/2 hidden -translate-x-1/2 rounded-full border border-line bg-card/80 p-1 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md md:flex">
+      <nav className="absolute left-1/2 hidden -translate-x-1/2 rounded-full border border-line bg-card/80 p-1 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md lg:flex">
         {navItems.map((item) => (
           <a
             key={item.id}
@@ -96,7 +96,7 @@ export function Nav() {
         </a>
         <button
           onClick={() => setOpen((v) => !v)}
-          className="grid h-10 w-10 place-items-center rounded-full border border-line bg-card/90 backdrop-blur md:hidden"
+          className="grid h-10 w-10 place-items-center rounded-full border border-line bg-card/90 backdrop-blur lg:hidden"
           aria-label="Menu"
           aria-expanded={open}
         >
@@ -114,7 +114,7 @@ export function Nav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
-            className="absolute inset-x-4 top-16 rounded-3xl border border-line bg-card p-2 shadow-xl md:hidden"
+            className="absolute inset-x-4 top-16 rounded-3xl border border-line bg-card p-2 shadow-xl lg:hidden"
           >
             {navItems.map((item) => (
               <a

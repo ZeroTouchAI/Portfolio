@@ -2,8 +2,8 @@ import { motion, useInView, useMotionValue, useReducedMotion, useTransform } fro
 import { useEffect, useRef, useState } from 'react';
 import config from '../portfolio.config';
 import { asset } from '../lib';
+import type { BadgeConfig } from '../types';
 
-const { badge } = config.about;
 const name = config.site.logo;
 
 function Barcode({ seed }: { seed: string }) {
@@ -26,7 +26,7 @@ function Barcode({ seed }: { seed: string }) {
   );
 }
 
-export function Badge() {
+export function Badge({ badge, delay = 0 }: { badge: BadgeConfig; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: '-20% 0px' });
   const reduce = useReducedMotion();
@@ -37,13 +37,13 @@ export function Badge() {
   // Flip once on its own so visitors know it can flip.
   useEffect(() => {
     if (!inView || reduce) return;
-    const a = setTimeout(() => setFlipped(true), 1400);
-    const b = setTimeout(() => setFlipped(false), 3600);
+    const a = setTimeout(() => setFlipped(true), 1400 + delay);
+    const b = setTimeout(() => setFlipped(false), 3600 + delay);
     return () => {
       clearTimeout(a);
       clearTimeout(b);
     };
-  }, [inView, reduce]);
+  }, [inView, reduce, delay]);
 
   return (
     <div ref={ref} className="relative flex flex-col items-center">
@@ -59,7 +59,7 @@ export function Badge() {
           <div className="absolute left-0 top-0 h-full w-[18px] origin-top -skew-x-[14deg] bg-ink" />
           <div className="absolute right-0 top-0 h-full w-[18px] origin-top skew-x-[14deg] bg-ink" />
           <div className="absolute inset-x-0 top-0 flex h-full flex-col items-center justify-start gap-3 pt-3 font-mono text-[7px] font-medium uppercase tracking-[0.2em] text-paper/70">
-            <span className="-ml-6 rotate-90">ai</span>
+            <span className="-ml-6 rotate-90">{badge.strap}</span>
           </div>
         </div>
         <div className="-mt-1 h-5 w-9 rounded-b-md rounded-t-sm border-2 border-[#9a9a96] bg-gradient-to-b from-[#d9d8d3] to-[#a7a6a1]" />
@@ -74,7 +74,7 @@ export function Badge() {
           dragConstraints={{ left: -120, right: 120 }}
           onClick={() => setFlipped((f) => !f)}
           className="relative mt-1 h-[360px] w-[244px] cursor-grab touch-pan-y [perspective:1200px] active:cursor-grabbing"
-          aria-label="Flip ID card"
+          aria-label={`Flip ${badge.org} ID card`}
         >
           <motion.div
             className="relative h-full w-full [transform-style:preserve-3d]"
@@ -128,7 +128,6 @@ export function Badge() {
           </motion.div>
         </motion.button>
       </motion.div>
-      <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Tap to flip. Drag to swing.</p>
     </div>
   );
 }

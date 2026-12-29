@@ -194,14 +194,15 @@ export function Hero() {
             >
               {hero.primaryCta.label}
             </a>
-            {hero.secondaryCta && (
+            {hero.secondaryCtas.map((cta) => (
               <a
-                {...linkProps(hero.secondaryCta.href)}
+                key={cta.href}
+                {...linkProps(cta.href)}
                 className="rounded-full border border-ink/15 bg-card/70 px-6 py-3.5 text-sm font-semibold backdrop-blur transition-colors hover:border-ink"
               >
-                {hero.secondaryCta.label}
+                {cta.label}
               </a>
-            )}
+            ))}
           </motion.div>
         </div>
 

@@ -8,7 +8,7 @@ export function About() {
   return (
     <section id="about" className="section-pad relative py-24 md:py-36">
       <SectionLabel index={sectionIndex('about')} label="About" />
-      <div className="grid items-start gap-14 lg:grid-cols-[1.15fr_auto_0.85fr] lg:gap-16">
+      <div className="grid items-start gap-14 xl:grid-cols-[1fr_auto] xl:gap-16">
         <div>
           <Reveal>
             <h2 className="text-[clamp(2.8rem,6.5vw,5.5rem)] font-bold leading-[0.95] tracking-[-0.045em]">
@@ -41,21 +41,28 @@ export function About() {
           </Reveal>
         </div>
 
-        <div className="-mt-6 flex justify-center lg:-mt-20">
-          <Badge />
-        </div>
-
-        <Reveal delay={0.1}>
-          <dl className="border-t border-line">
-            {about.facts.map((f) => (
-              <div key={f.label} className="flex items-baseline justify-between gap-6 border-b border-line py-4">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted">{f.label}</dt>
-                <dd className="text-right text-[15px] font-medium">{f.value}</dd>
-              </div>
+        <div className="-mt-6 xl:-mt-20">
+          <div className="flex flex-wrap justify-center gap-x-8 gap-y-10">
+            {about.badges.map((b, i) => (
+              <Badge key={b.org} badge={b} delay={i * 500} />
             ))}
-          </dl>
-        </Reveal>
+          </div>
+          <p className="mt-5 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+            Tap to flip. Drag to swing.
+          </p>
+        </div>
       </div>
+
+      <Reveal delay={0.1} className="mt-14">
+        <dl className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+          {about.facts.map((f) => (
+            <div key={f.label} className="border-t border-line py-4">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted">{f.label}</dt>
+              <dd className="mt-2 text-[15px] font-medium leading-snug">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
     </section>
   );
 }
