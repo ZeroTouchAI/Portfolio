@@ -1,5 +1,4 @@
 import styles from "./SelectedWork.module.css";
-import CinematicLayer from "./CinematicLayer";
 
 const PROJECTS = [
   {
@@ -47,7 +46,6 @@ const PROJECTS = [
 export default function SelectedWork() {
   return (
     <section id="selected-work" className={styles.section}>
-      <CinematicLayer />
       <span className={styles.cornerNumber}>04</span>
 
       <div className={styles.inner}>

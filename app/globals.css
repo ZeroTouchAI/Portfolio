@@ -1,18 +1,15 @@
 :root {
-  /* Color tokens — warm cinematic palette */
-  --bg-void: #0a0807;
-  --bg-deep: #050403;
+  /* Color tokens — warm light palette */
+  --bg-void: #f8f5f1;
+  --bg-deep: #f1ebe3;
   --ember: #e8720c;
-  --ember-soft: #ffb27a;
-  --monitor-blue: #4c86b8;
-  --paper: #f5efe6;
-  --paper-dim: rgba(245, 239, 230, 0.62);
-  --glass-fill: rgba(255, 255, 255, 0.07);
-  --glass-border: rgba(255, 255, 255, 0.14);
+  --accent: #a84a08;
+  --blue: #2f658f;
+  --ink: #2b2622;
+  --ink-dim: rgba(43, 38, 34, 0.72);
+  --glass-fill: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(43, 38, 34, 0.14);
 
-  --font-display: "Fraunces", serif;
-  --font-body: "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
 }
 
 * {
@@ -24,7 +21,7 @@
 html,
 body {
   background: var(--bg-void);
-  color: var(--paper);
+  color: var(--ink);
   font-family: var(--font-body);
   scroll-behavior: smooth;
 }

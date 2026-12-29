@@ -11,7 +11,7 @@
   align-items: center;
   padding: 4rem 6vw;
   background: var(--bg-void);
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--glass-border);
 }
 
 .cornerNumber {
@@ -21,7 +21,7 @@
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(3rem, 7vw, 5.5rem);
-  color: rgba(245, 239, 230, 0.06);
+  color: rgba(43, 38, 34, 0.06);
   line-height: 1;
   pointer-events: none;
 }
@@ -47,7 +47,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--ember-soft);
+  color: var(--accent);
 }
 
 .heading {
@@ -58,7 +58,7 @@
   letter-spacing: -0.01em;
   font-size: clamp(2rem, 4.5vw, 3.25rem);
   line-height: 1;
-  color: var(--paper);
+  color: var(--ink);
 }
 
 .grid {
@@ -73,7 +73,7 @@
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--monitor-blue);
+  color: var(--blue);
   margin-bottom: 0.75rem;
 }
 
@@ -87,11 +87,11 @@
   padding: 0.4rem 0.85rem;
   border-radius: 999px;
   border: 1px solid var(--glass-border);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--glass-fill);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.02em;
-  color: var(--paper-dim);
+  color: var(--ink-dim);
 }
 
 @media (max-width: 640px) {
@@ -116,7 +116,7 @@
     width: 4px;
   }
   .inner::-webkit-scrollbar-thumb {
-    background: rgba(255, 178, 122, 0.4);
+    background: rgba(180, 83, 10, 0.4);
     border-radius: 4px;
   }
 }

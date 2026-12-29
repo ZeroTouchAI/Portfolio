@@ -1,10 +1,8 @@
 import styles from "./WhoIAm.module.css";
-import CinematicLayer from "./CinematicLayer";
 
 export default function WhoIAm() {
   return (
     <section id="who-i-am" className={styles.section}>
-      <CinematicLayer />
       <span className={styles.cornerNumber}>01</span>
 
       <div className={styles.card}>

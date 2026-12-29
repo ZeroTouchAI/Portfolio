@@ -11,7 +11,7 @@
   align-items: center;
   padding: 4rem 6vw;
   background: var(--bg-deep);
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--glass-border);
 }
 
 .cornerNumber {
@@ -21,7 +21,7 @@
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(3rem, 7vw, 5.5rem);
-  color: rgba(245, 239, 230, 0.06);
+  color: rgba(43, 38, 34, 0.06);
   line-height: 1;
   pointer-events: none;
 }
@@ -39,7 +39,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--ember-soft);
+  color: var(--accent);
 }
 
 .heading {
@@ -50,7 +50,7 @@
   letter-spacing: -0.01em;
   font-size: clamp(2rem, 4.5vw, 3.25rem);
   line-height: 1;
-  color: var(--paper);
+  color: var(--ink);
 }
 
 .grid {
@@ -64,7 +64,7 @@
   padding: 1.5rem;
   border-radius: 14px;
   border: 1px solid var(--glass-border);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--glass-fill);
 }
 
 .year {
@@ -74,7 +74,7 @@
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
   background: rgba(232, 114, 12, 0.18);
-  color: var(--ember-soft);
+  color: var(--accent);
 }
 
 .cardTitle {
@@ -83,13 +83,13 @@
   font-weight: 500;
   font-size: 1.05rem;
   line-height: 1.35;
-  color: var(--paper);
+  color: var(--ink);
 }
 
 .issuer {
   margin-top: 0.5rem;
   font-size: 0.85rem;
-  color: var(--paper-dim);
+  color: var(--ink-dim);
 }
 
 @media (max-width: 640px) {

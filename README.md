@@ -1,57 +1,30 @@
-# Cinematic Portfolio Hero
+# Jeremy Reid: portfolio
 
-Phase 3 of the AI-to-code cinematic workflow: a Next.js hero section with
-a fullscreen talking-head video, a Three.js ambient particle layer, and
-GSAP entrance animations.
-
-## Setup
+Next.js site with a hero character that looks wherever the cursor goes.
 
 ```bash
 npm install
-npm run dev
+npm run dev     # http://localhost:3002
+npm test        # checks the cursor-tracking maths
 ```
 
-Then open http://localhost:3000.
+## Deploy
 
-## Adding your video
+Import the repo in Vercel. It detects Next.js; no settings or environment
+variables are needed.
 
-Once your Phase 2 talking-head video is ready:
+## Editing
 
-1. Name the file `hero.mp4`.
-2. Drop it into `public/videos/hero.mp4`.
-3. Refresh — the hero will pick it up automatically (foreground layer +
-   blurred ambient background layer both use the same file).
+- Hero text, links and the "Building right now" list: `app/page.js`
+  (tagline: `components/Hero.jsx`)
+- Colours: `app/globals.css`
 
-Until a video is present, the hero falls back to a warm gradient
-background so the layout still reads as finished.
+## How the hero works
 
-## Editing your details
+`components/Character.jsx` draws one cut-out image, `public/hero/jeremy.webp`,
+with a small WebGL shader that turns the head and eyes toward the cursor and
+blinks. `components/gaze.mjs` holds the easing. Visitors without WebGL, or who
+prefer reduced motion, get the still image.
 
-Open `app/page.js` and update the props passed to `<VideoIntro />`:
-
-- `tagline` — small uppercase line above the name
-- `firstName` / `lastName` — the large stacked name
-- `subtitle` — role/description line below the name
-
-## Structure
-
-```
-app/
-  layout.js         Root layout, font loading (Fraunces / Inter / JetBrains Mono)
-  page.js            Renders the hero + a placeholder next section
-  globals.css        Design tokens (colors, fonts)
-components/
-  VideoIntro.jsx          Hero: video layers, controls, GSAP entrance timeline
-  VideoIntro.module.css   Hero styling
-  CinematicLayer.jsx      Three.js particle layer with mouse parallax
-public/videos/       Drop hero.mp4 here
-```
-
-## Notes
-
-- All Three.js resources (geometry, materials, textures, renderer) are
-  disposed on unmount to avoid memory leaks.
-- Respects `prefers-reduced-motion` for the scroll indicator pulse and
-  other CSS animations.
-- The particle layer uses `mix-blend-mode: screen` with additive-blended
-  points, so it reads as glow rather than flat dots over the video.
+If you replace the image, keep it 1050x1020 and update the head and eye
+positions at the top of the shader.

@@ -1,5 +1,4 @@
 import styles from "./TechnicalSkills.module.css";
-import CinematicLayer from "./CinematicLayer";
 
 const SKILL_GROUPS = [
   {
@@ -55,7 +54,6 @@ const SKILL_GROUPS = [
 export default function TechnicalSkills() {
   return (
     <section id="technical-skills" className={styles.section}>
-      <CinematicLayer />
       <span className={styles.cornerNumber}>02</span>
 
       <div className={styles.inner}>
