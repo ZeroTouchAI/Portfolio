@@ -1,5 +1,5 @@
 import { motion, useInView, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import config from '../portfolio.config';
 import { asset } from '../lib';
 import type { BadgeConfig } from '../types';
@@ -46,7 +46,11 @@ export function Badge({ badge, delay = 0 }: { badge: BadgeConfig; delay?: number
   }, [inView, reduce, delay]);
 
   return (
-    <div ref={ref} className="relative flex flex-col items-center">
+    <div
+      ref={ref}
+      className="relative flex flex-col items-center"
+      style={badge.accent ? ({ '--accent': badge.accent } as CSSProperties) : undefined}
+    >
       {/* Lanyard strap */}
       <motion.div
         style={{ rotate: swing }}

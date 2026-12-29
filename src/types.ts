@@ -42,6 +42,8 @@ export type BadgeConfig = {
   org: string;
   /** Short word printed on the lanyard. */
   strap: string;
+  /** Company color for the dot and signature. Defaults to the site accent. */
+  accent?: string;
   photo: string;
   role: string;
   idNumber: string;

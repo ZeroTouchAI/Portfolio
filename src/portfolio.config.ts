@@ -55,6 +55,7 @@ const config: PortfolioConfig = {
       {
         org: 'Zero Touch AI',
         strap: 'ai',
+        accent: '#E000A0', // the magenta in the Zero Touch AI logo
         photo: 'media/badge-placeholder.webp',
         role: 'Founder',
         idNumber: 'ZT-0001',
