@@ -1,5 +1,4 @@
 import styles from "./Certifications.module.css";
-import CinematicLayer from "./CinematicLayer";
 
 const CERTIFICATIONS = [
   {
@@ -27,7 +26,6 @@ const CERTIFICATIONS = [
 export default function Certifications() {
   return (
     <section id="certifications" className={styles.section}>
-      <CinematicLayer />
       <span className={styles.cornerNumber}>03</span>
 
       <div className={styles.inner}>
