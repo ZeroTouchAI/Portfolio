@@ -10,7 +10,7 @@ const config: PortfolioConfig = {
       'Founder of Zero Touch AI and Rapid Rank Agency. AI automation and websites, backed by 12 years in network and data center operations.',
     logo: 'Jeremy Reid',
     accent: '#E8720C',
-    showCredit: true,
+    showCredit: false,
   },
 
   hero: {
@@ -240,7 +240,7 @@ const config: PortfolioConfig = {
     ],
     earlier: [
       { role: 'Truck Driver & Dispatch', company: 'Citywide Express', years: '2007 – 2012' },
-      { role: 'Sales Manager & Web Design', company: 'StillN', years: 'From 2005' },
+      { role: 'Sales Manager & Web Design', company: 'Still Nikaien', years: '2005 – 2009' },
     ],
   },
 
